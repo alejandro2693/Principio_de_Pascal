@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Principio de Pascal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Principio de Pascal</h1>
+            <p>Elevador Hidráulico</p>
+        </header>
+
+        <main>
+            <div class="simulation-area">
+                <div class="hydraulic-system">
+                    <!-- Left Cylinder (Input) -->
+                    <div class="cylinder-wrapper left">
+                        <div class="piston-rod" id="rod1"></div>
+                        <div class="piston" id="piston1">
+                            <div class="force-arrow" id="force1-arrow">F₁</div>
+                        </div>
+                        <div class="cylinder-body" id="cyl1-body">
+                            <div class="fluid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Connecting Pipe -->
+                    <div class="pipe-connector">
+                        <div class="fluid-pipe"></div>
+                    </div>
+
+                    <!-- Right Cylinder (Output/Car) -->
+                    <div class="cylinder-wrapper right">
+                        <div class="car-container" id="car-container">
+                            <img src="assets/car_side_view.png" alt="Coche Deportivo" class="car-img">
+                            <div class="weight-label" id="weight-label">1000 kg</div>
+                        </div>
+                        <div class="piston" id="piston2"></div>
+                        <div class="cylinder-body" id="cyl2-body">
+                            <div class="fluid"></div>
+                        </div>
+                        <div class="force-arrow-up" id="force2-arrow">F₂</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label for="d1">Diámetro Cilindro 1 (cm)</label>
+                    <input type="range" id="d1" min="10" max="100" value="20">
+                    <span class="value-display" id="d1-val">20 cm</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="d2">Diámetro Cilindro 2 (cm)</label>
+                    <input type="range" id="d2" min="20" max="300" value="100">
+                    <span class="value-display" id="d2-val">100 cm</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="mass">Masa del Coche (kg)</label>
+                    <input type="range" id="mass" min="500" max="3000" step="50" value="1000">
+                    <span class="value-display" id="mass-val">1000 kg</span>
+                </div>
+
+                <div class="results-group">
+                    <div class="result-card">
+                        <span class="result-label">Fuerza Necesaria (F₁)</span>
+                        <span class="result-value" id="f1-result">-- N</span>
+                    </div>
+                    <button id="lift-btn" class="lift-button">Levantar Coche</button>
+                    <button id="reset-btn" class="reset-button secondary">Resetear</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

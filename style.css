@@ -1,0 +1,396 @@
+:root {
+    --bg-color: #0f172a;
+    --text-color: #f1f5f9;
+    --accent-color: #38bdf8;
+    /* Water blue */
+    --accent-dark: #0284c7;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --fluid-color: rgba(6, 182, 212, 0.85);
+    /* Cyan fluid */
+    --piston-color: #94a3b8;
+    --metal-gradient: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    background: linear-gradient(to right, #60a5fa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    gap: 30px;
+    height: 100%;
+}
+
+/* Visualization Area */
+.simulation-area {
+    flex: 2;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 50px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.hydraulic-system {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+}
+
+.cylinder-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.cylinder-body {
+    background: rgba(255, 255, 255, 0.05);
+    border: 4px solid #475569;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    position: relative;
+    width: 100%;
+    /* Height will be dynamic or fixed for visual representation */
+    height: 200px;
+    overflow: hidden;
+    /* Keep fluid inside */
+}
+
+/* Fluid */
+.fluid {
+    background-color: var(--fluid-color);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Pipe Connector */
+.pipe-connector {
+    height: 40px;
+    /* Pipe thickness */
+    background: #475569;
+    /* Pipe border color essentially */
+    flex-grow: 1;
+    margin: 0 -2px;
+    /* Overlap borders */
+    margin-bottom: 20px;
+    /* Align with bottom */
+    position: relative;
+    min-width: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.fluid-pipe {
+    background-color: var(--fluid-color);
+    height: 32px;
+    /* Inner fluid height */
+    width: 100%;
+    margin-top: 4px;
+    /* Center in border */
+}
+
+/* Pistons */
+.piston {
+    height: 20px;
+    background: var(--metal-gradient);
+    border: 1px solid #94a3b8;
+    width: 98%;
+    /* Slightly smaller than cylinder */
+    margin-bottom: -1px;
+    /* Connect to fluid */
+    z-index: 2;
+    position: relative;
+    border-radius: 2px;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.piston-rod {
+    width: 10px;
+    height: 100px;
+    background: linear-gradient(90deg, #94a3b8, #e2e8f0, #94a3b8);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Cylinder Visual Widths - Controlled by JS, but defaults here */
+.left {
+    width: 100px;
+}
+
+.right {
+    width: 300px;
+}
+
+/* Car */
+.car-container {
+    position: absolute;
+    bottom: 100%;
+    /* Sit on top of piston */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    /* Base width */
+    max-width: 90%;
+    /* Prevent overflow on small pistons */
+    text-align: center;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+    pointer-events: none;
+    /* Blend mode to make black background transparent */
+    mix-blend-mode: screen;
+}
+
+.car-container img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    /* Constrain height */
+    object-fit: contain;
+    /* Increase contrast to push dark greys to pure black for better transparency */
+    filter: contrast(1.2) brightness(1.1);
+}
+
+.weight-label {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* Force Arrows */
+.force-arrow,
+.force-arrow-up {
+    position: absolute;
+    font-weight: bold;
+    color: #fbbf24;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s;
+}
+
+.force-arrow {
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.force-arrow::after {
+    content: '↓';
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.force-arrow-up {
+    bottom: -50px;
+    /* Below cylinder? Or calculate position? Lets put it relative to piston */
+    left: 50%;
+    transform: translateX(-50%);
+    /* Actually we want to show F2 pushing UP on the car/piston */
+    bottom: 110%;
+    /* Above piston? */
+}
+
+/* Let's keep F1 above pure visual input, F2 maybe just calculated value or another arrow */
+
+/* Controls Panel */
+.controls-panel {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--accent-color);
+    transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.value-display {
+    font-family: monospace;
+    color: var(--text-color);
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+.results-group {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-card {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-label {
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.lift-button {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+}
+
+.lift-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+}
+
+.lift-button:active {
+    transform: translateY(0);
+}
+
+.reset-button {
+    background: transparent;
+    border: 1px solid #475569;
+    color: #94a3b8;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reset-button:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+/* Animation Classes */
+.piston-down {
+    transform: translateY(100px) !important;
+}
+
+.piston-up {
+    transform: translateY(-50px) !important;
+    /* Visual movement only */
+}
+
+/* Note: The actual distance moved depends on fluid displacement (Volume1 = Volume2).
+   A1 * h1 = A2 * h2 -> h2 = h1 * (A1/A2).
+   We can calculate this in JS and apply inline styles for correctness.
+*/
