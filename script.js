@@ -67,7 +67,7 @@ class PascalSimulator {
         // We map d1 and d2 to pixel widths for the CSS
         const viewportWidth = window.innerWidth;
         const isSmallScreen = viewportWidth < 500;
-        
+
         // Use a smaller scale factor on mobile to prevent overflow
         const dynamicScale = isSmallScreen ? 1.0 : 1.5;
         const maxW2 = isSmallScreen ? Math.min(250, viewportWidth - 100) : 350;
@@ -133,15 +133,15 @@ class PascalSimulator {
         setTimeout(() => {
             this.liftBtn.textContent = "Levantado";
             this.liftBtn.disabled = false; // Maybe change to "Bajar"?
-            this.liftBtn.onclick = () => this.reset();
+            this.liftBtn.onclick = () => this.lowerPistons();
             this.liftBtn.textContent = "Bajar";
         }, 1000);
     }
 
-    reset() {
+    lowerPistons() {
         this.isLifted = false;
 
-        // Reset Transforms
+        // Reset Transforms only (Animation)
         this.piston1.style.transform = 'translateY(0)';
         const rod1 = document.getElementById('rod1');
         rod1.style.transform = 'translate(-50%, 0)';
@@ -149,23 +149,25 @@ class PascalSimulator {
         this.piston2.style.transform = 'translateY(0)';
         this.carContainer.style.transform = 'translate(-50%, 0)';
 
-        // Reset Button
+        // Reset Action Button
         this.liftBtn.textContent = "Levantar Coche";
         this.liftBtn.disabled = false;
-        // Rebind click to toggleLift (handled by wiping onclick or just consistent state check)
-        // I used addEventListener in init(), but in toggleLift I overwrote onclick? 
-        // No, I updated properties. Let's fix the event logic.
 
-        // Actually, cleaner is just to have one handler that checks state
-        this.liftBtn.onclick = null; // Remove temporary override
-        // The original addEventListener still exists! 
-        // So clicking it again will trigger toggleLift.
-        // But inside toggleLift I check `if (this.isLifted) return`. 
-        // So I need to update that logic or just handle state properly.
+        // Ensure the button handler is clean
+        this.liftBtn.onclick = null;
+    }
 
-        // Better logic:
-        // Button -> handleClick
-        // handleClick -> if lifted ? descend() : lift()
+    reset() {
+        // Restore Default Values (State)
+        this.d1Input.value = 20;
+        this.d2Input.value = 100;
+        this.massInput.value = 1000;
+
+        // Lower Pistons (Animation)
+        this.lowerPistons();
+
+        // Refresh UI and calculations with defaults
+        this.update();
     }
 }
 
@@ -183,7 +185,7 @@ sim.liftBtn = document.getElementById('lift-btn'); // Re-get ref
 
 sim.liftBtn.addEventListener('click', () => {
     if (sim.isLifted) {
-        sim.reset();
+        sim.lowerPistons();
     } else {
         sim.toggleLift();
     }
