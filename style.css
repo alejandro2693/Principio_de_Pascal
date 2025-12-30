@@ -59,6 +59,16 @@ header p {
     font-size: 1.1rem;
 }
 
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+}
+
 main {
     display: flex;
     flex: 1;
@@ -430,5 +440,34 @@ footer p {
     .controls-panel {
         order: 2;
         padding: 20px;
+    }
+
+    .simulation-area {
+        padding-bottom: 30px;
+    }
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 10px 0;
+    }
+
+    .simulation-area {
+        border-radius: 12px;
+        min-height: 400px;
+    }
+
+    .controls-panel {
+        padding: 15px;
+        border-radius: 12px;
+        gap: 15px;
+    }
+
+    .result-value {
+        font-size: 1.2rem;
+    }
+
+    .car-container {
+        width: 180px;
     }
 }

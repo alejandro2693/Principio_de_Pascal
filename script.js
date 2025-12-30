@@ -65,13 +65,15 @@ class PascalSimulator {
 
         // Update Visual Proportions (Visual scale only, clamped)
         // We map d1 and d2 to pixel widths for the CSS
-        const baseWidth = 60; // min pixel width
-        const scaleFactor = 1.5;
+        const viewportWidth = window.innerWidth;
+        const isSmallScreen = viewportWidth < 500;
+        
+        // Use a smaller scale factor on mobile to prevent overflow
+        const dynamicScale = isSmallScreen ? 1.0 : 1.5;
+        const maxW2 = isSmallScreen ? Math.min(250, viewportWidth - 100) : 350;
 
-        // Logarithmic or dampened scale to prevent buttons from breaking layout?
-        // Let's try linear but clamped
-        let w1 = Math.max(60, Math.min(150, d1 * 1.5));
-        let w2 = Math.max(100, Math.min(350, d2 * 1.5));
+        let w1 = Math.max(50, Math.min(120, d1 * dynamicScale));
+        let w2 = Math.max(80, Math.min(maxW2, d2 * dynamicScale));
 
         this.cyl1Wrapper.style.width = `${w1}px`;
         this.cyl2Wrapper.style.width = `${w2}px`;
